@@ -14,3 +14,7 @@ il doit à chaque "round":
     
     Puis Les agents mettent à jour leur donné personnel
     Puis les agents prennent le choix de changer de couleur.
+
+Je code une fonction Env.makePairList(). Pour la tester, je fais un fichier test.
+
+je fais une fonction Env.computeAgentsreward().
