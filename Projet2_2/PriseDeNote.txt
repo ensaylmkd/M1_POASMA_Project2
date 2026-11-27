@@ -1,0 +1,16 @@
+Je choisie de prendre le projet B tshirt.
+Je commence l'environment, définis un agent de base et définis les regles.
+L'agent a le choix entre 2 tshirt qui seront représenté par 0 ou 1.
+
+je n'ai pas d'intuition fiable sur la structure, je commence par simplement définir l'environment et ses rêgles.
+
+D'abord l'Environment dois avoir tout les agents        => Création  *Env.agents*
+
+il doit à chaque "round":
+    faire des paires au hasard                          => Il y a de l'aléatoire, je creé un *config.py* qui stockera le module Random
+    il compare la couleur des tshirts :                 
+        si meme couleur : Récompense                    => Rajout de récompense dans le *config.py*
+        sinon : rien / punition 
+    
+    Puis Les agents mettent à jour leur donné personnel
+    Puis les agents prennent le choix de changer de couleur.
