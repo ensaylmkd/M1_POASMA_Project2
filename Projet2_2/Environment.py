@@ -7,7 +7,7 @@ class Environment:
         self.agents : list(BaseAgent)= []
         self.agentsScores = []
 
-        for i in range(500):
+        for i in range(10000):
             self.agents.append(BaseAgent(self,i,Policy_mostView))
             self.agentsScores.append([0,0])
 

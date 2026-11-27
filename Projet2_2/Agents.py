@@ -6,7 +6,7 @@ class BaseAgent:
         self.id = id
         self.policy = policy(self)
 
-        self.color = R.randint(0,1)
+        self.color = 1 if 0.5 < R.random() else 0
         self.colorAdv = 0
     
     def reflexionPhase(self):

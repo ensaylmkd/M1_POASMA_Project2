@@ -71,5 +71,7 @@ Politique MostView :
 
 Les résultats me semblent bizarre , 
 soit j'ai une malchance/chance de ne voir gagné que les rouges
-soit j'ai une erreur quelque part. je vais piper la couleur de base.
+soit j'ai une erreur quelque part(c"est évident). je vais piper la couleur de base.
+
+les rouges gagnent quand même. Je ne trouve pas d'erreur , je soupçonne les randints 
 
