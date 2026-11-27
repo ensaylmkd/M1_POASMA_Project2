@@ -47,4 +47,29 @@ la politique de choisir le scoremax varie enormément selon le score attribué, 
 
 la politique du PlusVue semble fonctionnel aussi.
 
+Résultat: 
+rouge = 1 bleu = 0
+Avec la seed 9876543210
+Politique MaxScore :
+10 agents => rouge gagne en 13 tours
+50 agents => rouge gagne en 33 tours
+250 agents => rouge gagne en 31 tours
+500 agents => bleu gagne en 480 tours
+1000 agents => rouge gagne en 70 tours
+5000 agents => rouge gagne en 107 tours
+10000 agents =>rouge gagne en 78 tours
+
+Politique MostView :
+
+10 agents => rouge gagne en 12 tours
+50 agents => rouge gagne en 29 tours
+250 agents => rouge gagne en 23 tours
+500 agents => rouge gagne en 43 tours
+1000 agents => rouge gagne en 39 tours
+5000 agents => rouge gagne en 39 tours
+10000 agents => rouge gagne en 40 tours
+
+Les résultats me semblent bizarre , 
+soit j'ai une malchance/chance de ne voir gagné que les rouges
+soit j'ai une erreur quelque part. je vais piper la couleur de base.
 
