@@ -17,4 +17,34 @@ il doit à chaque "round":
 
 Je code une fonction Env.makePairList(). Pour la tester, je fais un fichier test.
 
-je fais une fonction Env.computeAgentsreward().
+Je fais une fonction Env.computeAgentsreward(a1,a2).
+Je n'ai pas encore choisi comment gerer la mémoire et j'en ai besoin ici. 
+En attendant je fais une fonction générale.
+
+le stockage des scores sera gérer par l'environment , l'agent y aura accés en utilisatant son id => création de env.data et agent.id
+actuellement, l'agent ne sait pas si il a gagné ou non.
+on lui donne la couleur de l'adversaire au moment où il joue , il pourra determiner lui même quoi faire avec pendnant la phase de reflexion.
+Ma fonction Env.computeAgentsreward(a1,a2) devient self.handle_AgentsInteract(a1,a2).
+Elle calcule, met à jour les scores des agents et donne la couleur de l'adversaire au agents.
+
+Problème : certaine rêgle demande un partage d'information, ses infos doivent êtres communes. Seulement les différentes stratégies des agents
+peuvent influer sur certaines info tels que le score, je prend un structure flexible permettant si besoins plus tard un score ou autro info perso.
+
+je rajoute dans agent une politique qui lui permettra de faire des choix .
+je fais une classe Basepolitique pour simplifier la vue d'ensemble.
+politique contiendra la logique et les données des choix d'un agent.
+
+dans env, je fais une fonction reflection agents qui apelle une fonction de reflexion de tout les agents.
+cette fonction apelle elle meme une fonction de la politique de l'agent permettant de traiter les info et renvoyé une couleur.
+
+je programme les premiere regle/politique.
+je suis tres satisfait de ma structure.
+
+je fais un main et j'essaye les politiques.
+
+les différentes politiques semble fonctionnel. je l'essaye avec un nombre différent d'agent.
+la politique de choisir le scoremax varie enormément selon le score attribué, actuellement le meilleur que je trouve est un reward de 3 et une punition de -2.
+
+la politique du PlusVue semble fonctionnel aussi.
+
+

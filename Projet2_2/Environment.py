@@ -1,15 +1,20 @@
 from config import R,REWARD,PUNITION,REWARDBONUS
 from Agents import BaseAgent
+from Policy import *
 
 class Environment:
-    def __init__(self):
+    def __init__(self,agents=[]):
         self.agents : list(BaseAgent)= []
-    
+        self.agentsScores = []
+
+        for i in range(1000):
+            self.agents.append(BaseAgent(self,i,Policy_mostView))
+            self.agentsScores.append([0,0])
+
     def step(self):
         for a1,a2 in self.makePairList():
-            self.computeAgentsReward(a1,a2)
-
-            return
+            self.handle_AgentsInteract(a1,a2)
+        self.AgentsReflexionPhase()
     
     def makePairList(self):
         res = []
@@ -24,15 +29,29 @@ class Environment:
             res.append([a1,a2])
         return res
     
-    def computeAgentsReward(a1:BaseAgent,a2:BaseAgent):
+    def handle_AgentsInteract(self,a1:BaseAgent,a2:BaseAgent):
+        """calcule et met à jour le score des agents.
+        Il donne a chaque agent la couleur de son adversaire"""
         c1,c2 = a1.color, a2.color
+        a1.colorAdv = c2
+        a2.colorAdv = c1
         r = REWARD
         if c1 != c2 :
             r = PUNITION
-            print(PUNITION)
         else:
-            if false: # si condition spéciale
+            if False: # si condition spéciale
                 print(REWARDBONUS)
-        return r
-        #TODO gestion Mémoire reward
-            
+        
+        self.agentsScores[a1.id][c1] += r
+        self.agentsScores[a2.id][c2] += r
+
+    def AgentsReflexionPhase(self):
+        for a in self.agents:
+            a.reflexionPhase()
+
+    def get_agentsColor(self):
+        return [a.color for a in self.agents]
+
+    def is_finish(self):
+        l = self.get_agentsColor()
+        return all(x == l[0] for x in l)

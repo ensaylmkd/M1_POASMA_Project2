@@ -3,7 +3,7 @@ import random
 R = random.Random(9876543210)
 
 # Récompense
-REWARD = 1
-PUNITION = 0
-REWARDBONUS = 2
+REWARD = 3
+PUNITION = -2
+REWARDBONUS = 5
 
