@@ -8,5 +8,5 @@ def R_changeSeed(seed):
 # Récompense
 REWARD = 3
 PUNITION = -2
-REWARDBONUS = 5
+REWARDBONUS = 3
 

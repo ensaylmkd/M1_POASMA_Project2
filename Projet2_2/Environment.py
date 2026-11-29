@@ -4,13 +4,18 @@ from Policy import *
 
 class Environment:
     NBROUNDLIMIT = 1000
-    def __init__(self,agents=[],nbAgent=10, policy = Policy_mostView):
+    def __init__(self,agents=[],nbAgent=10, policy = Policy_mostView, tetuIn = False, modifGain=False):
         self.agents : list(BaseAgent)= []
         self.agentsScores = []
         self.policy = policy
+        self.tetuInGame = tetuIn
+        self.gainModifier = modifGain
 
         for i in range(nbAgent):
-            self.agents.append(BaseAgent(self,i,policy))
+            tetu = False
+            if self.tetuInGame:
+                tetu = R.random() < 0.05
+            self.agents.append(BaseAgent(self,i,policy,tetu))
             self.agentsScores.append([0,0])
 
     def step(self):
@@ -41,9 +46,9 @@ class Environment:
         if c1 != c2 :
             r = PUNITION
         else:
-            if False: # si condition spéciale
-                print(REWARDBONUS)
-        
+            if self.gainModifier and c1 == 0 : # si condition spéciale
+                self.agentsScores[a1.id][c1] += REWARDBONUS
+                self.agentsScores[a2.id][c2] += REWARDBONUS
         self.agentsScores[a1.id][c1] += r
         self.agentsScores[a2.id][c2] += r
 

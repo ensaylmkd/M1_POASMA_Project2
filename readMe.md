@@ -1,93 +1,76 @@
 # Utilisation du programme
 
-
 ## Lancement
 
 ```bash
 python3 main.py
 ```
 
-Sans argument, le programme lance le tournoi avec les cinq stratégies du cours, sans bruit, avec des parties de 200 tours et les gains de départ.
+Sans argument, le programme lance les deux règles du cours (`maxScore`, `mostView`) sur 100 agents, avec 200 graines (0 à 199), 1000 tours maximum, sans têtus et avec les gains de départ.
 
 ## Options
 
 Les options sont données dans cet ordre :
 
 ```text
-python3 main.py groupe2 bruit horizon_inconnu autres_gains log_simplifie
+python3 main.py regles_etape2 tetus bonus_bleu
 ```
 
-Chaque option vaut `0` pour la désactiver ou `1` pour l’activer. Les options non renseignées sont désactivées.
+Chaque option vaut `0` pour la désactiver ou `1` pour l'activer. Les options non renseignées sont désactivées.
 
 | Position | Option | Effet si elle vaut 1 |
 |---|---|---|
-| 1 | Groupe 2 | Ajoute ALLC et BIPHASE. |
-| 2 | Bruit | Chaque action a 5 % de chances d’être inversée. |
-| 3 | Horizon inconnu | Active l’arrêt aléatoire des parties, avec une probabilité d’arrêt croissante dans cette version. |
-| 4 | Autres gains | Utilise la matrice qui encourage la coopération. |
-| 5 | Log simplifié | Désactive le détail de chaque tour dans le fichier de logs. |
+| 1 | Règles étape 2 | Ajoute `copieur` et `copieurHesitant`. |
+| 2 | Têtus | Chaque agent a 5 % de chances d'être têtu : il ne change jamais de couleur. |
+| 3 | Bonus bleu | Un accord sur le bleu rapporte un bonus de gain (`REWARDBONUS`) aux deux agents. |
 
 Pour activer une option en laissant les précédentes désactivées, il faut mettre des `0` à leur place.
 
 ## Exemples de commandes
 
-### Tournoi de départ
+### Étape 1 : règles du cours
 
 ```bash
 python3 main.py
 ```
 
-### Tournoi avec ALLC et BIPHASE
+### Étape 2 : avec `copieur` et `copieurHesitant`
 
 ```bash
 python3 main.py 1
 ```
 
-### Groupe 2 avec du bruit
+### Étape 3 : têtus
 
 ```bash
 python3 main.py 1 1
 ```
 
-### Groupe 2 avec un horizon inconnu
+### Étape 3 : gains asymétriques (bonus bleu)
 
 ```bash
 python3 main.py 1 0 1
 ```
 
-### Groupe 2 avec les autres gains
+### Têtus et bonus bleu ensemble
 
 ```bash
-python3 main.py 1 0 0 1
+python3 main.py 1 1 1
 ```
 
-### Groupe 2 avec du bruit et un horizon inconnu
-
-```bash
-python3 main.py 1 1 1 0
-```
-
-### Toutes les modifications du jeu activées
-
-```bash
-python3 main.py 1 1 1 1
-```
-
-### Toutes les options activées, avec les logs simplifiés
-
-```bash
-python3 main.py 1 1 1 1 1
-```
 
 ## Lecture des résultats
 
-Le programme affiche une ligne par stratégie :
+Le programme affiche une ligne par règle :
 
-Les trois valeurs correspondent à :
-- son nom ;
-- ses points au classement ;
-- son total de gains.
+```text
+Policy_maxScore | convergées: 196 | tours moy: 42.7 | max: 428 | rouge: 96 | bleu: 100
+```
 
-Une confrontation gagnée rapporte un point au classement. Une égalité rapporte 0,01 point.
+Les valeurs correspondent à :
+- le nom de la règle ;
+- le nombre de parties qui atteignent l'unanimité avant 1000 tours ;
+- la moyenne et le maximum des tours, calculés uniquement sur les parties convergées ;
+- le nombre de victoires rouges et bleues parmi les parties convergées.
 
-Le classement est trié selon les points de classement.
+Avec les têtus, l'unanimité n'est possible que si tous les têtus ont la même couleur. Le nombre de parties convergées est donc faible, et les temps ne sont pas comparables à ceux sans têtus.
