@@ -1,6 +1,9 @@
 import random 
 # Module Random avec seed commune
-R = random.Random(9876543210)
+seed = 321123
+R = random.Random(seed)
+def R_changeSeed(seed):
+    R.seed(seed)
 
 # Récompense
 REWARD = 3

@@ -34,3 +34,20 @@ class Policy_mostView:
             return 0
         
         return R.randint(0,1)
+
+class Policy_copieur:
+    def __init__(self,agent):
+        self.agent = agent
+
+    def computeNextColor(self):
+        return self.agent.colorAdv
+
+class Policy_copieurHesitant:
+    p = 0.5
+    def __init__(self, agent):
+        self.agent = agent
+
+    def computeNextColor(self):
+        if R.random() < self.p:
+            return self.agent.colorAdv
+        return self.agent.color

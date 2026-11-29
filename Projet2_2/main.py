@@ -1,17 +1,17 @@
 from Environment import *
 from Agents import *
 from Policy import *
-LISTE = []
+from config import R_changeSeed
 
-e = Environment()
-i=0
-while not e.is_finish() or i > 1000:
-    e.step()
-    i+=1
-    if not i%10:
-        n = sum(e.get_agentsColor())
-        l= len(e.get_agentsColor())
-        print("Tour",i,"rouge:",n,"bleu",l-n)    
-
-print(e.get_agentsColor()[0])
-print("nb tour:",i)
+for policy in (Policy_maxScore, Policy_mostView,Policy_copieur, Policy_copieurHesitant):
+    T = []
+    for s in range(200):
+        R_changeSeed(s)
+        e = Environment(nbAgent=100, policy=policy)
+        i = 0
+        while not e.is_finish() and i < Environment.NBROUNDLIMIT:
+            e.step()
+            i += 1
+        if e.is_finish():
+            T.append(i)
+    print(policy.__name__, "| convergées:", len(T), "| tours moy:", round(sum(T)/len(T), 1) if T else None, "| max:", max(T) if T else None)

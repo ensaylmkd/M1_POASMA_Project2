@@ -3,12 +3,14 @@ from Agents import BaseAgent
 from Policy import *
 
 class Environment:
-    def __init__(self,agents=[]):
+    NBROUNDLIMIT = 1000
+    def __init__(self,agents=[],nbAgent=10, policy = Policy_mostView):
         self.agents : list(BaseAgent)= []
         self.agentsScores = []
+        self.policy = policy
 
-        for i in range(10000):
-            self.agents.append(BaseAgent(self,i,Policy_mostView))
+        for i in range(nbAgent):
+            self.agents.append(BaseAgent(self,i,policy))
             self.agentsScores.append([0,0])
 
     def step(self):
@@ -55,3 +57,18 @@ class Environment:
     def is_finish(self):
         l = self.get_agentsColor()
         return all(x == l[0] for x in l)
+
+    def run(self):
+        i=0
+        print("nb agent:",len(self.agents))
+        print("politique : ",self.policy)
+        while not self.is_finish() and i < self.NBROUNDLIMIT:
+            self.step()
+            i+=1
+            if not i%10:
+                n = sum(self.get_agentsColor())
+                l= len(self.get_agentsColor())
+                # print("Tour",i,"rouge:",n,"bleu",l-n)
+        print("nb tour:",i) 
+        print("Rouge" if self.get_agentsColor()[0] else "Bleu", "WIN")
+        
